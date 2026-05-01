@@ -1,0 +1,28 @@
+import { USERS_URL, CUSTOMERS_URL } from "../constants";
+import { apiSlice } from "./apiSlice";
+
+export const usersApliSlice = apiSlice.injectEndpoints({
+    endpoints: (builder) => ({
+        login: builder.mutation({
+            query: (credentials) => ({
+                url: USERS_URL + '/login',
+                method: 'POST',
+                body: credentials
+            })
+        }),
+        logout: builder.mutation({
+            query: () => ({
+                url: USERS_URL + '/logout',
+                method: 'POST'
+            })
+        }),
+        register: builder.mutation({
+            query: (data) => ({
+                url: CUSTOMERS_URL + '/register',
+                method: 'POST',
+                body: data
+            }),
+        }),
+    })
+})
+export const { useLoginMutation, useLogoutMutation, useRegisterMutation } = usersApliSlice;
